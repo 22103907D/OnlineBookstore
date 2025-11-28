@@ -1,0 +1,69 @@
+<head>
+<title>Online Bookstore</title>
+<script type="text/JavaScript">
+function validateForm() {
+	var isbn = document.search.isbn.value;
+	var author = document.search.author.value;
+	
+	// Ensure that at least one of the text boxes (ISBN or Author) has been filled in
+	// Validate if both input fields are empty (including cases where only spaces are entered)
+	if (isBlank(isbn) && isBlank(author)) {
+		alert("Fill in at least one entry");
+		return false;
+	}
+	// Validate if the input for ISBN is a valid number when it is not empty
+	if (!isBlank(isbn) && isNaN(isbn)) {
+		alert("Invalid ISBN");
+		return false;
+	}
+	// All validations passed; allow the form to be submitted
+	return true;
+}
+
+function isBlank(s) {
+	var i
+	for (i = 0; i < s.length; i++) {
+		if (s.charAt(i) != " ")
+			return false
+	}
+	return true
+}
+
+</script>
+</head>
+
+<body>
+
+	<script language="javascript"> 
+	// Create a Date object using the new Date() constructor. Then use the getHours(), getMinutes(),
+	// getDate(), getMonth(), and getFullYear() methods of the Date object to retrieve time and date components.
+	// Create a Date object and get time and date components
+	var currentDate = new Date();
+	// Get the hour and add a leading zero if it is less than 10 (to ensure a two-digit format)
+	var hours = currentDate.getHours() < 10 ? "0" + currentDate.getHours() : currentDate.getHours();
+	// Get the minute and add a leading zero if it is less than 10
+	var minutes = currentDate.getMinutes() < 10 ? "0" + currentDate.getMinutes() : currentDate.getMinutes();
+	// Get the day of the month, month (months range from 0 to 11, so add 1 to match the actual month), and year
+	var date = currentDate.getDate();
+	var month = currentDate.getMonth() + 1; // Months are in the range 0-11; add 1 to align with real-world month numbering
+	var year = currentDate.getFullYear();
+	// Concatenate strings to form the time and date
+	var timeStr = hours + ":" + minutes;
+	var dateStr = date + "/" + month + "/" + year;
+	// Display student information, current time, and date (student information can be modified according to actual circumstances)
+	document.write("<span>Student Name: [Chris and Awwab] </span>");
+	document.write("<span>Student ID: [22100647d] </span><br>");
+	document.write("The time now is: " + timeStr + " ");
+	document.write("The date is: " + dateStr + "<br><br>");
+	</script> 
+
+	<form name="search" onsubmit="return validateForm()" method="post" action="QueryServlet">
+		<p>
+			Please choose <b>either ISBN or Author</b> to search books: <br>Search
+			by ISBN: <input type="text" name="isbn" size=20 value=""> <br>Search
+			by Author: <input type="text" name="author" size=19 value=""> <br>
+			<input type="submit" value="Submit">
+		</p>
+	</form>
+</body>
+</html>
